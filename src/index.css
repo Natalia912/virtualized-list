@@ -1,0 +1,278 @@
+/* ─── Reset ────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── App shell ─────────────────────────────────────────────────────────────── */
+.app {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  padding: 1.5rem 0;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-text-primary, #111);
+  margin-bottom: 4px;
+}
+
+.header p {
+  font-size: 14px;
+  color: var(--color-text-secondary, #666);
+}
+
+/* ─── Stats row ─────────────────────────────────────────────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.stat {
+  background: var(--color-background-secondary, #f5f5f5);
+  border-radius: var(--border-radius-md, 8px);
+  padding: 12px 14px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-text-primary, #111);
+}
+
+/* ─── Toolbar ───────────────────────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-wrap input {
+  width: 100%;
+  padding: 0 12px;
+  height: 36px;
+  border-radius: var(--border-radius-md, 8px);
+  border: 0.5px solid var(--color-border-secondary, #ccc);
+  background: var(--color-background-primary, #fff);
+  color: var(--color-text-primary, #111);
+  font-size: 14px;
+}
+
+.search-wrap input:focus {
+  outline: none;
+  border-color: var(--color-border-primary, #999);
+}
+
+.toolbar select {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--border-radius-md, 8px);
+  border: 0.5px solid var(--color-border-secondary, #ccc);
+  background: var(--color-background-primary, #fff);
+  color: var(--color-text-primary, #111);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ─── List container ────────────────────────────────────────────────────────── */
+.list-container {
+  border: 0.5px solid var(--color-border-tertiary, #e5e5e5);
+  border-radius: var(--border-radius-lg, 12px);
+  overflow: hidden;
+}
+
+/* ─── Column header ─────────────────────────────────────────────────────────── */
+.list-header {
+  display: grid;
+  grid-template-columns: 44px 1fr 120px 90px 80px;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--color-background-secondary, #f5f5f5);
+  border-bottom: 0.5px solid var(--color-border-tertiary, #e5e5e5);
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  font-weight: 500;
+}
+
+/* ─── Scroll viewport ───────────────────────────────────────────────────────── */
+.scroll-viewport {
+  height: calc(100vh - 306px);
+  overflow-y: auto;
+  position: relative;
+}
+
+.scroll-viewport::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-viewport::-webkit-scrollbar-thumb {
+  background: var(--color-border-secondary, #ccc);
+  border-radius: 3px;
+}
+
+/* ─── Virtual scroll internals ──────────────────────────────────────────────── */
+
+/* Outer spacer — height = totalItems × ITEM_HEIGHT, makes the scrollbar accurate */
+.total-height {
+  position: relative;
+}
+
+/* Absolutely-positioned window that holds only the rendered rows */
+.visible-items {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* ─── Row ────────────────────────────────────────────────────────────────────── */
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr 120px 90px 80px;
+  gap: 12px;
+  padding: 10px 16px;
+  align-items: center;
+  border-bottom: 0.5px solid var(--color-border-tertiary, #e5e5e5);
+  background: var(--color-background-primary, #fff);
+
+  /* Virtualization: each row is absolutely positioned by JS */
+  position: absolute;
+  left: 0;
+  right: 0;
+
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.row:hover {
+  background: var(--color-background-secondary, #f5f5f5);
+}
+
+/* ─── Avatar ─────────────────────────────────────────────────────────────────── */
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+  /* bg and fg colors are set inline from data */
+}
+
+/* ─── User info ──────────────────────────────────────────────────────────────── */
+.user-info {
+  min-width: 0; /* allow text-overflow to work inside grid */
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary, #111);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-email {
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Role badge ─────────────────────────────────────────────────────────────── */
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  /* bg and fg colors are set via CSS variables by role in JS */
+}
+
+.role-badge i {
+  font-size: 13px;
+}
+
+/* ─── Joined date ────────────────────────────────────────────────────────────── */
+.joined {
+  font-size: 13px;
+  color: var(--color-text-secondary, #666);
+}
+
+/* ─── Status dot ─────────────────────────────────────────────────────────────── */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin: 0 auto;
+  /* bg color set inline from STATUS_COLOR */
+}
+
+/* ─── Perf bar ───────────────────────────────────────────────────────────────── */
+.perf-bar {
+  margin-top: 8px;
+  padding: 6px 10px;
+  background: var(--color-background-secondary, #f5f5f5);
+  border-radius: var(--border-radius-md, 8px);
+  font-size: 12px;
+  color: var(--color-text-secondary, #666);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.perf-bar code {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(
+    0,
+    0,
+    0,
+    0
+  ) !important; /* Deprecated but supports older browsers */
+  white-space: nowrap !important;
+  border: 0 !important;
+}
